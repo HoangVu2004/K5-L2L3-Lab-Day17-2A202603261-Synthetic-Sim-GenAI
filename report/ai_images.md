@@ -1,7 +1,23 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
+- Model / công cụ: `stable-diffusion-v1-5/stable-diffusion-v1-5` (chạy trên Google Colab T4 GPU, kích thước ảnh `768×432`).
 - Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+  - **G1** (`g1_01`–`g1_05`): `dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus`
+  - **G2** (`g2_01`–`g2_05`): `dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections`
+  - **G3** (`g3_01`–`g3_05`): `dashcam photo, narrow Vietnamese alley, parked cars, people walking, daytime`
+  - **G4** (`g4_01`–`g4_05`): `dashcam photo, Vietnamese road in dense fog, bus and cars ahead, person on roadside`
+  - **G5** (`g5_01`–`g5_05`): `dashcam photo, crowded Vietnamese city street at rush hour, buses, cars, pedestrians`
+- Số ảnh sinh ra: 25 ảnh (5 nhóm × 5 ảnh). Số ảnh giữ lại hiện tại trong `ai_images/`: 25 ảnh (lưu ý: theo kiểm tra có nhiều ảnh lỗi như không có phương tiện/quá mờ/chói; nếu loại bỏ triệt để cần sinh bổ sung để vẫn đạt 20–30 ảnh và tối thiểu 4 ảnh/nhóm).
 - Lỗi thường gặp ở ảnh AI:
+  - **Thiếu đối tượng chính trong prompt / không có phương tiện:** Một số ảnh sinh ra trống trơn, không hề có xe cộ hay người như `g4_02.png` (chỉ có đường và sương mù), hoặc thiếu đúng tình huống trọng tâm (như `g1_01`–`g1_03` không có trẻ em bước ra từ sau xe buýt, `g2_01`–`g2_02` không thấy người băng qua đường, `g4_01` chỉ có xe máy mà thiếu xe buýt và ô tô).
+  - **Quá sáng, quá chói hoặc quá mờ (nhất là nhóm ban đêm G2):** Ảnh đêm mưa (`g2_01.png`, `g2_02.png`) bị bokeh/mờ nhòe nặng, ánh đèn pha và đèn đường phản chiếu quá gắt gây chói lóa, làm mất chi tiết các phương tiện ở xa nên rất khó nhận diện và gán box chính xác.
+  - **Biến dạng hình thể và góc nhìn dashcam chưa chuẩn:** Người đi bộ và phương tiện bị méo mó, mất chi tiết ở cự ly gần/trung bình (`g3_01.png`, `g5_01.png`, `g5_02.png`); một số ảnh xuất hiện vô lăng/táp-lô chiếm phần lớn cạnh dưới khung hình (`g5_01.png`) thay vì góc nhìn camera gắn kính lái thoáng.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - **Ảnh AI hơn CARLA:**
+    - Bối cảnh, kiến trúc, dây điện, cây cối, biển hiệu, ngõ hẹp và trang phục (như nón lá, áo mưa, phố xá Việt Nam) trông tự nhiên và sát thực tế Việt Nam hơn hẳn đồ họa 3D của Town03.
+    - Thể hiện điều kiện thời tiết khắc nghiệt (sương mù dày đặc ở G4, ánh sáng phản chiếu/chói lóa ban đêm ở G2) đa dạng và chân thực hơn nhiều so với lô CARLA.
+    - Dễ tạo nhanh nhiều góc phố, đường cong, ngõ hẹp khác nhau mà không bị lặp lại một vài đoạn đường cố định.
+  - **Ảnh AI kém CARLA:**
+    - **Không có nhãn tự động:** Phải gán bounding box thủ công (hoặc kiểm tra lại toàn bộ nếu dùng tool hỗ trợ), không có sẵn mask segmentation (instance/class) hay chỉ số `visibility` chính xác từng pixel như CARLA.
+    - **Khó kiểm soát chính xác bố cục kịch bản:** Model text-to-image thường bỏ sót chi tiết quan trọng trong prompt (như trẻ em bị che sau xe buýt, hay mật độ xe buýt/ô tô), trong khi CARLA đặt được chính xác tọa độ, khoảng cách và góc xe buýt/người đi bộ.
+    - **Chất lượng hình học không ổn định:** Dễ gặp hiện tượng mờ, méo xe/người hoặc ảnh trống không có đối tượng cần học.
